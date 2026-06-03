@@ -1,0 +1,21 @@
+{
+  "name": "ody",
+  "version": "1.0.0",
+  "private": true,
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev:dashboard": "turbo run dev --filter=dashboard",
+    "dev:backend": "turbo run dev --filter=backend",
+    "gen:contract": "orval --config orval.config.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "orval": "^8.15.0",
+    "turbo": "latest"
+  },
+  "packageManager": "pnpm@9.0.0",
+  "type": "module"
+}

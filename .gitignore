@@ -1,0 +1,6 @@
+node_modules/
+apps/dashboard/node_modules
+packages/shared/node_modules
+packages/api-client/node_modules
+packages/api-client/node_modules
+
