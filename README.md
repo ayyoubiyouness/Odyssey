@@ -38,9 +38,10 @@ ody/
 ## Local Setup
 ### 1. Clone and install
 ```bash
-git clone https://github.com/your-org/ody.git
+git clone https://github.com/ayyoubiyouness/Odyssey.git 
 cd ody
 pnpm install
+turbo dev
 ```
 N.B : I had problems starting with Turbo on windows. Turbo exits silently. 
 To debug see  [this](https://stackoverflow.com/questions/79682044/turborepo-pnpm-turbo-run-dev-exits-silently-after-setting-up-monorepo-on-new-pc) 
