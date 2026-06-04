@@ -5,9 +5,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "dev:dashboard": "turbo run dev --filter=dashboard",
-    "dev:backend": "turbo run dev --filter=backend",
-    "gen:contract": "orval --config orval.config.ts"
+    "dev": "turbo run dev",
+    "build": "turbo run build"
   },
   "keywords": [],
   "author": "",

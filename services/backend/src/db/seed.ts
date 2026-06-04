@@ -23,25 +23,25 @@ async function seed() {
 
   // Categories
   const categories = await db.insert(schema.menuCategories).values([
-    { name: 'Starters', description: 'Light bites to begin', position: 0 },
-    { name: 'Mains', description: 'Hearty main courses', position: 1 },
-    { name: 'Desserts', description: 'Sweet endings', position: 2 },
+    { name: 'Starters', description: 'Light bites to begin' },
+    { name: 'Mains', description: 'Hearty main courses' },
+    { name: 'Desserts', description: 'Sweet endings' },
   ]).returning()
 
   // Menu items
   const items = await db.insert(schema.menuItems).values([
-    { categoryId: categories[0].id, name: 'Bruschetta', price: 850, position: 0 },
-    { categoryId: categories[0].id, name: 'Soup of the Day', price: 700, position: 1 },
-    { categoryId: categories[0].id, name: 'Calamari', price: 1100, position: 2 },
-    { categoryId: categories[0].id, name: 'Caesar Salad', price: 950, position: 3 },
-    { categoryId: categories[1].id, name: 'Grilled Salmon', price: 2400, position: 0 },
-    { categoryId: categories[1].id, name: 'Ribeye Steak', price: 3200, position: 1 },
-    { categoryId: categories[1].id, name: 'Pasta Carbonara', price: 1800, position: 2 },
-    { categoryId: categories[1].id, name: 'Veggie Burger', price: 1500, position: 3 },
-    { categoryId: categories[1].id, name: 'Chicken Tikka', price: 1900, position: 4 },
-    { categoryId: categories[2].id, name: 'Tiramisu', price: 800, position: 0 },
-    { categoryId: categories[2].id, name: 'Crème Brûlée', price: 750, position: 1 },
-    { categoryId: categories[2].id, name: 'Chocolate Lava Cake', price: 900, position: 2 },
+    { categoryId: categories[0].id, name: 'Bruschetta', price: 850 },
+    { categoryId: categories[0].id, name: 'Soup of the Day', price: 700 },
+    { categoryId: categories[0].id, name: 'Calamari', price: 1100 },
+    { categoryId: categories[0].id, name: 'Caesar Salad', price: 950 },
+    { categoryId: categories[1].id, name: 'Grilled Salmon', price: 2400 },
+    { categoryId: categories[1].id, name: 'Ribeye Steak', price: 3200 },
+    { categoryId: categories[1].id, name: 'Pasta Carbonara', price: 1800 },
+    { categoryId: categories[1].id, name: 'Veggie Burger', price: 1500 },
+    { categoryId: categories[1].id, name: 'Chicken Tikka', price: 1900 },
+    { categoryId: categories[2].id, name: 'Tiramisu', price: 800 },
+    { categoryId: categories[2].id, name: 'Crème Brûlée', price: 750 },
+    { categoryId: categories[2].id, name: 'Chocolate Lava Cake', price: 900 },
   ]).returning()
 
   // Settings

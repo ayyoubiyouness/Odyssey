@@ -20,6 +20,7 @@ import type {
 
 import type {
   GetOrders200Item,
+  GetOrdersParams,
   PatchOrdersIdStatus200,
   PatchOrdersIdStatus400,
   PatchOrdersIdStatusBody,
@@ -51,17 +52,24 @@ export type getOrdersResponseSuccess = (getOrdersResponse200) & {
 
 export type getOrdersResponse = (getOrdersResponseSuccess)
 
-export const getGetOrdersUrl = () => {
+export const getGetOrdersUrl = (params?: GetOrdersParams,) => {
+  const normalizedParams = new URLSearchParams();
 
+  Object.entries(params || {}).forEach(([key, value]) => {
 
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
 
+  const stringifiedParams = normalizedParams.toString();
 
-  return `/orders`
+  return stringifiedParams.length > 0 ? `/orders?${stringifiedParams}` : `/orders`
 }
 
-export const getOrders = async ( options?: RequestInit): Promise<getOrdersResponse> => {
+export const getOrders = async (params?: GetOrdersParams, options?: RequestInit): Promise<getOrdersResponse> => {
 
-  return customFetch<getOrdersResponse>(getGetOrdersUrl(),
+  return customFetch<getOrdersResponse>(getGetOrdersUrl(params),
   {
     ...options,
     method: 'GET'
@@ -74,23 +82,23 @@ export const getOrders = async ( options?: RequestInit): Promise<getOrdersRespon
 
 
 
-export const getGetOrdersQueryKey = () => {
+export const getGetOrdersQueryKey = (params?: GetOrdersParams,) => {
     return [
-    `/orders`
+    `/orders`, ...(params ? [params] : [])
     ] as const;
     }
 
 
-export const getGetOrdersQueryOptions = <TData = Awaited<ReturnType<typeof getOrders>>, TError = unknown>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getOrders>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+export const getGetOrdersQueryOptions = <TData = Awaited<ReturnType<typeof getOrders>>, TError = unknown>(params?: GetOrdersParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getOrders>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
 ) => {
 
 const {query: queryOptions, request: requestOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getGetOrdersQueryKey();
+  const queryKey =  queryOptions?.queryKey ?? getGetOrdersQueryKey(params);
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getOrders>>> = ({ signal }) => getOrders({ signal, ...requestOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getOrders>>> = ({ signal }) => getOrders(params, { signal, ...requestOptions });
 
 
 
@@ -105,11 +113,11 @@ export type GetOrdersQueryError = unknown
 
 
 export function useGetOrders<TData = Awaited<ReturnType<typeof getOrders>>, TError = unknown>(
-  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getOrders>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+ params?: GetOrdersParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getOrders>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
 
  ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
 
-  const queryOptions = getGetOrdersQueryOptions(options)
+  const queryOptions = getGetOrdersQueryOptions(params,options)
 
   const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
 

@@ -4,6 +4,7 @@
  * Odyssey API
  * OpenAPI spec version: 1.0.0
  */
+import type { GetOrders200ItemItemsItem } from './getOrders200ItemItemsItem';
 import type { GetOrders200ItemStatus } from './getOrders200ItemStatus';
 
 export type GetOrders200Item = {
@@ -19,4 +20,5 @@ export type GetOrders200Item = {
   notes: string | null;
   createdAt: string;
   updatedAt: string;
+  items: GetOrders200ItemItemsItem[];
 };

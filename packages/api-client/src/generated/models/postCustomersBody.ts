@@ -6,8 +6,15 @@
  */
 
 export type PostCustomersBody = {
+  /**
+     * @minLength 1
+     * @maxLength 120
+     */
   name: string;
   email: string;
-  /** @nullable */
-  phone?: string | null;
+  /**
+     * @minLength 7
+     * @maxLength 20
+     */
+  phone?: string;
 };

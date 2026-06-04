@@ -10,11 +10,6 @@ export type PostMenuCategories201 = {
   name: string;
   /** @nullable */
   description: string | null;
-  /**
-     * @minimum -2147483648
-     * @maximum 2147483647
-     */
-  position: number;
   createdAt: string;
   updatedAt: string;
 };

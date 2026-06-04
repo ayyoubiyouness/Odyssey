@@ -23,7 +23,7 @@ menuRouter.openapi(
   }),
   async (c) => {
     const db = createDb(c.env.DATABASE_URL)
-    const rows = await db.select().from(menuCategories).orderBy(menuCategories.position)
+    const rows = await db.select().from(menuCategories)
     return c.json(rows)
   }
 )
@@ -65,7 +65,7 @@ menuRouter.openapi(
   }),
   async (c) => {
     const db = createDb(c.env.DATABASE_URL)
-    const rows = await db.select().from(menuItems).orderBy(menuItems.position)
+    const rows = await db.select().from(menuItems)
     return c.json(rows)
   }
 )

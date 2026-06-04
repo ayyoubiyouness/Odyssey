@@ -23,6 +23,7 @@ import type {
   GetCustomersId200,
   GetCustomersId404,
   PostCustomers201,
+  PostCustomers409,
   PostCustomersBody
 } from '../models';
 
@@ -124,12 +125,19 @@ export type postCustomersResponse201 = {
   status: 201
 }
 
+export type postCustomersResponse409 = {
+  data: PostCustomers409
+  status: 409
+}
+
 export type postCustomersResponseSuccess = (postCustomersResponse201) & {
   headers: Headers;
 };
-;
+export type postCustomersResponseError = (postCustomersResponse409) & {
+  headers: Headers;
+};
 
-export type postCustomersResponse = (postCustomersResponseSuccess)
+export type postCustomersResponse = (postCustomersResponseSuccess | postCustomersResponseError)
 
 export const getPostCustomersUrl = () => {
 
@@ -153,7 +161,7 @@ export const postCustomers = async (postCustomersBody?: PostCustomersBody, optio
 
 
 
-export const getPostCustomersMutationOptions = <TError = unknown,
+export const getPostCustomersMutationOptions = <TError = PostCustomers409,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postCustomers>>, TError,{data?: PostCustomersBody}, TContext>, request?: SecondParameter<typeof customFetch>}
 ): UseMutationOptions<Awaited<ReturnType<typeof postCustomers>>, TError,{data?: PostCustomersBody}, TContext> => {
 
@@ -182,9 +190,9 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PostCustomersMutationResult = NonNullable<Awaited<ReturnType<typeof postCustomers>>>
     export type PostCustomersMutationBody = PostCustomersBody | undefined
-    export type PostCustomersMutationError = unknown
+    export type PostCustomersMutationError = PostCustomers409
 
-    export const usePostCustomers = <TError = unknown,
+    export const usePostCustomers = <TError = PostCustomers409,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postCustomers>>, TError,{data?: PostCustomersBody}, TContext>, request?: SecondParameter<typeof customFetch>}
  ): UseMutationResult<
         Awaited<ReturnType<typeof postCustomers>>,

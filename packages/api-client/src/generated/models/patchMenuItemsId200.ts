@@ -17,11 +17,6 @@ export type PatchMenuItemsId200 = {
      */
   price: number;
   available: boolean;
-  /**
-     * @minimum -2147483648
-     * @maximum 2147483647
-     */
-  position: number;
   createdAt: string;
   updatedAt: string;
 };

@@ -1,3 +1,6 @@
+// I didn't use this component in the dashboard app 
+// so it's possible to delete it 
+// it was generated using AI i will keep it maybe it could be helpful in th future 
 import { View, Text, ScrollView, StyleSheet, TouchableOpacity } from 'react-native'
 import { colors, spacing, fontSize } from '../tokens'
 

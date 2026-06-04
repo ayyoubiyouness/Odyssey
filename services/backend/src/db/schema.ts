@@ -1,3 +1,4 @@
+// Idefined the structure of the tdatabase then AI writes this code 
 import { pgTable, uuid, text, integer, boolean, timestamp, pgEnum, decimal } from 'drizzle-orm/pg-core'
 
 export const orderStatusEnum = pgEnum('order_status', [
@@ -9,11 +10,12 @@ export const orderStatusEnum = pgEnum('order_status', [
     'cancelled',
 ])
 
+
 export const menuCategories = pgTable('menu_categories', {
     id: uuid('id').primaryKey().defaultRandom(),
     name: text('name').notNull(),
     description: text('description'),
-    position: integer('position').notNull().default(0),
+
     createdAt: timestamp('created_at').notNull().defaultNow(),
     updatedAt: timestamp('updated_at').notNull().defaultNow(),
 })
@@ -25,7 +27,6 @@ export const menuItems = pgTable('menu_items', {
     description: text('description'),
     price: integer('price').notNull(), // cents
     available: boolean('available').notNull().default(true),
-    position: integer('position').notNull().default(0),
     createdAt: timestamp('created_at').notNull().defaultNow(),
     updatedAt: timestamp('updated_at').notNull().defaultNow(),
 })

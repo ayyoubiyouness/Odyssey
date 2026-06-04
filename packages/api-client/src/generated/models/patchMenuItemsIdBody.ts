@@ -7,18 +7,14 @@
 
 export type PatchMenuItemsIdBody = {
   categoryId?: string;
-  name?: string;
-  /** @nullable */
-  description?: string | null;
   /**
-     * @minimum -2147483648
-     * @maximum 2147483647
+     * @minLength 1
+     * @maxLength 120
      */
+  name?: string;
+  /** @maxLength 500 */
+  description?: string;
+  /** @minimum 1 */
   price?: number;
   available?: boolean;
-  /**
-     * @minimum -2147483648
-     * @maximum 2147483647
-     */
-  position?: number;
 };

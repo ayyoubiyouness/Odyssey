@@ -1,4 +1,4 @@
-import { View, Text, StyleSheet } from 'react-native'
+import { View, Text, StyleSheet, ViewStyle, StyleProp } from 'react-native'
 import { colors, radius, fontSize, fontWeight, spacing } from '../tokens'
 
 type Intent = 'success' | 'warning' | 'danger' | 'info' | 'neutral'
@@ -7,6 +7,7 @@ interface BadgeProps {
   label: string
   intent?: Intent
   dot?: boolean
+  style?: StyleProp<ViewStyle> 
 }
 
 const intentMap: Record<Intent, { bg: string; text: string; dot: string }> = {
@@ -17,10 +18,10 @@ const intentMap: Record<Intent, { bg: string; text: string; dot: string }> = {
   neutral: { bg: colors.neutral[100], text: colors.neutral[700], dot: colors.neutral[400] },
 }
 
-export function Badge({ label, intent = 'neutral', dot }: BadgeProps) {
+export function Badge({ label, intent = 'neutral', dot, style }: BadgeProps) {
   const c = intentMap[intent]
   return (
-    <View style={[styles.base, { backgroundColor: c.bg }]}>
+    <View style={[styles.base, { backgroundColor: c.bg }, style]}>
       {dot && <View style={[styles.dot, { backgroundColor: c.dot }]} />}
       <Text style={[styles.label, { color: c.text }]}>{label}</Text>
     </View>
@@ -30,5 +31,5 @@ export function Badge({ label, intent = 'neutral', dot }: BadgeProps) {
 const styles = StyleSheet.create({
   base:  { flexDirection: 'row', alignItems: 'center', gap: spacing[1], paddingVertical: 2, paddingHorizontal: spacing[2], borderRadius: radius.full, alignSelf: 'flex-start' },
   dot:   { width: 6, height: 6, borderRadius: 3 },
-  label: { fontSize: fontSize.xs, fontWeight: fontWeight.medium },
+  label: { fontSize: fontSize.xs, fontWeight: fontWeight.normal },
 })

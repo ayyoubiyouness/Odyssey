@@ -7,7 +7,10 @@
     "dev": "wrangler dev --env-file .dev.vars",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
-    "db:seed": "tsx --env-file=.env src/db/seed.ts"
+    "db:seed": "tsx --env-file=.env src/db/seed.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage"
   },
   "keywords": [],
   "author": "",
@@ -23,8 +26,13 @@
     "zod": "^4.4.3"
   },
   "devDependencies": {
+    "@types/pg": "^8.20.0",
+    "@vitest/coverage-v8": "^4.1.8",
     "drizzle-kit": "^0.31.10",
+    "pg": "^8.21.0",
+    "postgres": "^3.4.9",
     "tsx": "^4.22.4",
+    "vitest": "^4.1.8",
     "wrangler": "^4.97.0"
   }
 }
